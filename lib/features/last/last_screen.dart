@@ -29,7 +29,7 @@ class LastScreen extends ConsumerWidget {
           post.discussionId,
           postId: post.writeup.id + 1,
         ),
-        onLink: (url) => openExternal(context, url),
+        onLink: (url) => openLink(context, url),
       ),
     );
   }

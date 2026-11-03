@@ -28,7 +28,7 @@ class NotificationsScreen extends ConsumerWidget {
         notice: notice,
         appearance: appearance,
         onTap: () => _open(context, notice),
-        onLink: (url) => openExternal(context, url),
+        onLink: (url) => openLink(context, url),
       ),
     );
   }

@@ -18,6 +18,7 @@ import 'compose_args.dart';
 import 'compose_controller.dart';
 import 'compose_result.dart';
 import 'content_html.dart';
+import 'link_actions.dart';
 import 'post_html.dart';
 
 class ComposeScreen extends ConsumerStatefulWidget {
@@ -171,7 +172,11 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> {
             nick: wu.nick,
             time: wu.time,
             onTap: () => _addTarget(wu),
-            child: PostHtml(prepareContent(wu.content), appearance),
+            child: PostHtml(
+              prepareContent(wu.content),
+              appearance,
+              onLink: (url) => openLink(context, url),
+            ),
           ),
       ],
     );

@@ -8,6 +8,7 @@ import '../../app/router.dart';
 import '../../l10n/app_localizations.dart';
 import '../gallery/gallery_args.dart';
 import '../gallery/gallery_image.dart';
+import 'link_target.dart';
 
 void openDiscussion(BuildContext context, int discussionId, {int? postId}) {
   context.push(
@@ -48,4 +49,17 @@ Future<void> openExternal(BuildContext context, String url) async {
     ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
   } catch (_) {}
   if (!ok) messenger.showSnackBar(SnackBar(content: Text(message)));
+}
+
+Future<void> openLink(BuildContext context, String url) async {
+  switch (classifyLink(url)) {
+    case DiscussionLink(:final discussionId, :final postId):
+      openDiscussion(context, discussionId, postId: postId);
+    case MailLink(:final mailId):
+      openMail(context, mailId: mailId);
+    case ImageLink(:final url):
+      await openImage(context, url);
+    case ExternalLink(:final url):
+      await openExternal(context, url);
+  }
 }

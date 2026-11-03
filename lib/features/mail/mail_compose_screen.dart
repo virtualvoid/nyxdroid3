@@ -16,6 +16,7 @@ import '../compose/draft_saver.dart';
 import '../compose/reply_card.dart';
 import '../compose/reply_chips.dart';
 import '../discussion/content_html.dart';
+import '../discussion/link_actions.dart';
 import '../discussion/post_html.dart';
 import 'mail_compose.dart';
 import 'mail_compose_args.dart';
@@ -183,7 +184,11 @@ class _MailComposeScreenState extends ConsumerState<MailComposeScreen> {
             key: Key('reply_card_${mail.id}'),
             nick: mail.nick,
             time: mail.time,
-            child: PostHtml(replaceVideoTags(mail.content), appearance),
+            child: PostHtml(
+              replaceVideoTags(mail.content),
+              appearance,
+              onLink: (url) => openLink(context, url),
+            ),
           ),
       ],
     );
