@@ -7,6 +7,7 @@ import '../../core/api/api_exception.dart';
 import '../../core/json_utils.dart';
 import '../../core/models/api_context.dart';
 import '../../core/models/discussion_page.dart';
+import '../../core/models/presence.dart';
 import '../../core/models/writeup.dart';
 import 'voting_info.dart';
 import 'voting_response.dart';
@@ -24,6 +25,8 @@ class DiscussionRepository {
     int? lastId,
     String? filterUser,
     String? filterText,
+    int? filterRating,
+    bool filterReminders = false,
   }) async {
     final query = <String, dynamic>{};
     if (direction == WriteupDirection.older && lastId != null) {
@@ -36,6 +39,8 @@ class DiscussionRepository {
     }
     if (filterUser != null && filterUser.isNotEmpty) query['user'] = filterUser;
     if (filterText != null && filterText.isNotEmpty) query['text'] = filterText;
+    if (filterRating != null) query['rating'] = filterRating;
+    if (filterReminders) query['reminders'] = true;
 
     final root =
         asMap(
@@ -65,6 +70,9 @@ class DiscussionRepository {
       canDelete: asBool(discussion?['ar_delete']),
       writeups: writeups,
       context: ApiContext.fromRoot(root),
+      presence: [
+        for (final p in asMapList(root['presence'])) ?Presence.fromJson(p),
+      ],
     );
   }
 

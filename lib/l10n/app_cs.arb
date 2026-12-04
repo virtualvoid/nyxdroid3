@@ -258,5 +258,49 @@
         "type": "String"
       }
     }
+  },
+  "filterTitle": "Filtr",
+  "filterClear": "Zrušit filtr",
+  "filterOnlyReminders": "Jen upomínky",
+  "filterRatingOff": "Bez omezení",
+  "filterRatingTitle": "Hodnocení",
+  "filterRatingAtLeast": "Hodnocení alespoň {n}",
+  "@filterRatingAtLeast": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filterRatingAtMost": "Hodnocení nejvýše {n}",
+  "@filterRatingAtMost": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lastFilterRatedByFriends": "Hodnoceno přáteli",
+  "lastFilterRatedByMe": "Hodnoceno mnou",
+  "lastFilterMinRating": "Minimální hodnocení",
+  "lastFilterCategory": "Kategorie",
+  "lastFilterAllCategories": "Všechny kategorie",
+  "presenceHere": "Právě tady",
+  "friendsOnline": "Přátelé online",
+  "bookmarkNewLinks": "Nové odkazy: {count}",
+  "@bookmarkNewLinks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookmarkNewImages": "Nové obrázky: {count}",
+  "@bookmarkNewImages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

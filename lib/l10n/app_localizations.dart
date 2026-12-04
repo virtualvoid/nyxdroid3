@@ -1273,6 +1273,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Removed from history: {name}'**
   String historyRemovedSnack(String name);
+
+  /// No description provided for @filterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filterTitle;
+
+  /// No description provided for @filterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filter'**
+  String get filterClear;
+
+  /// No description provided for @filterOnlyReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Only reminders'**
+  String get filterOnlyReminders;
+
+  /// No description provided for @filterRatingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get filterRatingOff;
+
+  /// No description provided for @filterRatingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get filterRatingTitle;
+
+  /// No description provided for @filterRatingAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating at least {n}'**
+  String filterRatingAtLeast(int n);
+
+  /// No description provided for @filterRatingAtMost.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating at most {n}'**
+  String filterRatingAtMost(int n);
+
+  /// No description provided for @lastFilterRatedByFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated by friends'**
+  String get lastFilterRatedByFriends;
+
+  /// No description provided for @lastFilterRatedByMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated by me'**
+  String get lastFilterRatedByMe;
+
+  /// No description provided for @lastFilterMinRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum rating'**
+  String get lastFilterMinRating;
+
+  /// No description provided for @lastFilterCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get lastFilterCategory;
+
+  /// No description provided for @lastFilterAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get lastFilterAllCategories;
+
+  /// No description provided for @presenceHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Here now'**
+  String get presenceHere;
+
+  /// No description provided for @friendsOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends online'**
+  String get friendsOnline;
+
+  /// No description provided for @bookmarkNewLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'New links: {count}'**
+  String bookmarkNewLinks(int count);
+
+  /// No description provided for @bookmarkNewImages.
+  ///
+  /// In en, this message translates to:
+  /// **'New images: {count}'**
+  String bookmarkNewImages(int count);
 }
 
 class _AppLocalizationsDelegate

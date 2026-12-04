@@ -3,6 +3,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/api_context.dart';
+import '../../core/models/presence.dart';
 import '../../core/models/writeup.dart';
 import 'discussion_controller.dart';
 import 'scroll_request.dart';
@@ -23,6 +24,9 @@ class DiscussionState {
     this.scroll,
     this.filterUser,
     this.filterText,
+    this.filterRating,
+    this.filterReminders = false,
+    this.presence = const [],
   });
 
   final int id;
@@ -40,9 +44,15 @@ class DiscussionState {
   final ScrollRequest? scroll;
   final String? filterUser;
   final String? filterText;
+  final int? filterRating;
+  final bool filterReminders;
+  final List<Presence> presence;
 
   bool get filtered =>
-      (filterUser ?? '').isNotEmpty || (filterText ?? '').isNotEmpty;
+      (filterUser ?? '').isNotEmpty ||
+      (filterText ?? '').isNotEmpty ||
+      filterRating != null ||
+      filterReminders;
 
   int get lastUnreadIndex {
     for (var i = writeups.length - 1; i >= 0; i--) {
@@ -68,6 +78,9 @@ class DiscussionState {
     ScrollRequest? scroll,
     String? filterUser,
     String? filterText,
+    int? filterRating,
+    bool? filterReminders,
+    List<Presence>? presence,
     bool clearFilter = false,
   }) => DiscussionState(
     id: id,
@@ -84,6 +97,11 @@ class DiscussionState {
     scroll: scroll ?? this.scroll,
     filterUser: clearFilter ? null : (filterUser ?? this.filterUser),
     filterText: clearFilter ? null : (filterText ?? this.filterText),
+    filterRating: clearFilter ? null : (filterRating ?? this.filterRating),
+    filterReminders: clearFilter
+        ? false
+        : (filterReminders ?? this.filterReminders),
+    presence: presence ?? this.presence,
   );
 }
 

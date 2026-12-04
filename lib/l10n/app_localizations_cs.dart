@@ -668,4 +668,60 @@ class AppLocalizationsCs extends AppLocalizations {
   String historyRemovedSnack(String name) {
     return 'Odebráno z historie: $name';
   }
+
+  @override
+  String get filterTitle => 'Filtr';
+
+  @override
+  String get filterClear => 'Zrušit filtr';
+
+  @override
+  String get filterOnlyReminders => 'Jen upomínky';
+
+  @override
+  String get filterRatingOff => 'Bez omezení';
+
+  @override
+  String get filterRatingTitle => 'Hodnocení';
+
+  @override
+  String filterRatingAtLeast(int n) {
+    return 'Hodnocení alespoň $n';
+  }
+
+  @override
+  String filterRatingAtMost(int n) {
+    return 'Hodnocení nejvýše $n';
+  }
+
+  @override
+  String get lastFilterRatedByFriends => 'Hodnoceno přáteli';
+
+  @override
+  String get lastFilterRatedByMe => 'Hodnoceno mnou';
+
+  @override
+  String get lastFilterMinRating => 'Minimální hodnocení';
+
+  @override
+  String get lastFilterCategory => 'Kategorie';
+
+  @override
+  String get lastFilterAllCategories => 'Všechny kategorie';
+
+  @override
+  String get presenceHere => 'Právě tady';
+
+  @override
+  String get friendsOnline => 'Přátelé online';
+
+  @override
+  String bookmarkNewLinks(int count) {
+    return 'Nové odkazy: $count';
+  }
+
+  @override
+  String bookmarkNewImages(int count) {
+    return 'Nové obrázky: $count';
+  }
 }

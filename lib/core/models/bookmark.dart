@@ -9,6 +9,8 @@ class Bookmark {
     this.categoryId,
     this.unread = 0,
     this.replies = 0,
+    this.newLinks = 0,
+    this.newImages = 0,
     this.lastSeenPostId = 0,
     this.lastVisitedAt,
   });
@@ -18,6 +20,8 @@ class Bookmark {
   final int? categoryId;
   final int unread;
   final int replies;
+  final int newLinks;
+  final int newImages;
 
   final int lastSeenPostId;
   final DateTime? lastVisitedAt;
@@ -29,6 +33,8 @@ class Bookmark {
         categoryId: categoryId,
         unread: asInt(j['new_posts_count']) ?? 0,
         replies: asInt(j['new_replies_count']) ?? 0,
+        newLinks: asInt(j['new_links_count']) ?? 0,
+        newImages: asInt(j['new_images_count']) ?? 0,
         lastSeenPostId: asInt(j['last_seen_post_id']) ?? 0,
         lastVisitedAt: parseApiTime(j['last_visited_at']),
       );

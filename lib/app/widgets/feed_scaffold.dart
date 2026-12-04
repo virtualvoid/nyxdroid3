@@ -11,6 +11,7 @@ import '../../features/push/push_service.dart';
 import '../app_drawer.dart';
 import '../app_resume_notifier.dart';
 import '../drawer_edge.dart';
+import 'active_friends_bar.dart';
 import 'common_widgets.dart';
 import 'empty_refresh_list.dart';
 import 'mail_badge_action.dart';
@@ -25,6 +26,8 @@ class FeedScaffold<T> extends ConsumerStatefulWidget {
     required this.itemBuilder,
     this.refreshOnPush,
     this.showNotificationsBadge = true,
+    this.extraActions = const [],
+    this.header,
   });
 
   final NotifierProvider<FeedController<T>, FeedState<T>> provider;
@@ -34,6 +37,10 @@ class FeedScaffold<T> extends ConsumerStatefulWidget {
   final bool Function(PushMessage message)? refreshOnPush;
 
   final bool showNotificationsBadge;
+
+  final List<Widget> extraActions;
+
+  final Widget? header;
 
   @override
   ConsumerState<FeedScaffold<T>> createState() => _FeedScaffoldState<T>();
@@ -78,25 +85,34 @@ class _FeedScaffoldState<T> extends ConsumerState<FeedScaffold<T>> {
             unreadMail: state.context?.user.unreadMail ?? 0,
             onPressed: () => openMail(context),
           ),
+          ...widget.extraActions,
           RefreshAction(onPressed: _controller.refresh),
         ],
         bottom: loadingBar(state.loading),
       ),
-      body: RefreshIndicator(
-        onRefresh: _controller.refresh,
-        child: state.items.isEmpty
-            ? EmptyRefreshList(
-                loading: state.loading,
-                error: state.error,
-                onRetry: _controller.refresh,
-              )
-            : ListView.builder(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                itemCount: state.items.length,
-                itemBuilder: (context, i) =>
-                    widget.itemBuilder(context, state.items[i]),
-              ),
+      body: Column(
+        children: [
+          ?widget.header,
+          ActiveFriendsBar(friends: state.context?.activeFriends ?? const []),
+          Expanded(child: _list(state)),
+        ],
       ),
     );
   }
+
+  Widget _list(FeedState<T> state) => RefreshIndicator(
+    onRefresh: _controller.refresh,
+    child: state.items.isEmpty
+        ? EmptyRefreshList(
+            loading: state.loading,
+            error: state.error,
+            onRetry: _controller.refresh,
+          )
+        : ListView.builder(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            itemCount: state.items.length,
+            itemBuilder: (context, i) =>
+                widget.itemBuilder(context, state.items[i]),
+          ),
+  );
 }

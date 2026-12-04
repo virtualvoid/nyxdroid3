@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 import '../../app/appearance.dart';
 import '../../core/models/bookmark.dart';
+import '../../l10n/app_localizations.dart';
+import 'new_media_badge.dart';
 import 'reply_badge.dart';
 import 'row_frame.dart';
 import 'unread_badge.dart';
@@ -69,6 +71,28 @@ class BookmarkRow extends StatelessWidget {
                 ],
               ),
             ),
+            if (bookmark.newLinks > 0) ...[
+              const SizedBox(width: 8),
+              NewMediaBadge(
+                key: const Key('new_links_badge'),
+                icon: Icons.link,
+                count: bookmark.newLinks,
+                tooltip: AppLocalizations.of(context)
+                    .bookmarkNewLinks(bookmark.newLinks),
+                fontSize: appearance.fontSize,
+              ),
+            ],
+            if (bookmark.newImages > 0) ...[
+              const SizedBox(width: 8),
+              NewMediaBadge(
+                key: const Key('new_images_badge'),
+                icon: Icons.image_outlined,
+                count: bookmark.newImages,
+                tooltip: AppLocalizations.of(context)
+                    .bookmarkNewImages(bookmark.newImages),
+                fontSize: appearance.fontSize,
+              ),
+            ],
             if (bookmark.replies > 0) ...[
               const SizedBox(width: 8),
               ReplyBadge(

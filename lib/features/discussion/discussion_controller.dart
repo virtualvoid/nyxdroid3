@@ -37,10 +37,15 @@ class DiscussionController extends Notifier<DiscussionState>
     return _loadFresh(filterUser: parts.user, filterText: parts.text);
   }
 
+  Future<void> filter({int? rating, bool reminders = false}) =>
+      _loadFresh(filterRating: rating, filterReminders: reminders);
+
   Future<void> _loadFresh({
     int? startAt,
     String? filterUser,
     String? filterText,
+    int? filterRating,
+    bool filterReminders = false,
   }) => guarded<DiscussionPage>(
     start: (s) =>
         s.copyWith(loading: true, loadingMore: false, clearError: true),
@@ -52,21 +57,27 @@ class DiscussionController extends Notifier<DiscussionState>
       lastId: startAt,
       filterUser: filterUser,
       filterText: filterText,
+      filterRating: filterRating,
+      filterReminders: filterReminders,
     ),
     onData: (s, page) {
-      final next = s.copyWith(
-        clearFilter: filterUser == null && filterText == null,
-        filterUser: filterUser,
-        filterText: filterText,
-        name: page.name,
-        writeups: page.writeups,
-        booked: page.booked,
-        canWrite: page.canWrite,
-        canDelete: page.canDelete,
-        loading: false,
-        reachedEnd: false,
-        context: page.context,
-      );
+      final next = s
+          .copyWith(clearFilter: true)
+          .copyWith(
+            filterUser: filterUser,
+            filterText: filterText,
+            filterRating: filterRating,
+            filterReminders: filterReminders,
+            presence: page.presence,
+            name: page.name,
+            writeups: page.writeups,
+            booked: page.booked,
+            canWrite: page.canWrite,
+            canDelete: page.canDelete,
+            loading: false,
+            reachedEnd: false,
+            context: page.context,
+          );
       return next.copyWith(scroll: _scrollTo(next.lastUnreadIndex));
     },
     onError: _failLoading,
@@ -87,6 +98,8 @@ class DiscussionController extends Notifier<DiscussionState>
         lastId: state.writeups.last.id,
         filterUser: state.filterUser,
         filterText: state.filterText,
+        filterRating: state.filterRating,
+        filterReminders: state.filterReminders,
       ),
       onData: (s, page) {
         final fresh = _unseen(s, page.writeups);

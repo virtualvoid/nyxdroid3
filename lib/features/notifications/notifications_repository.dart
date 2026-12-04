@@ -3,6 +3,8 @@
 import '../../core/api/api_client.dart';
 import '../../core/json_utils.dart';
 import '../../core/models/api_context.dart';
+import '../../core/models/last_domain.dart';
+import '../../core/models/last_filter.dart';
 import '../../core/models/last_post.dart';
 import '../../core/models/notice.dart';
 import 'last_result.dart';
@@ -25,12 +27,22 @@ class NotificationsRepository {
     ], context);
   }
 
-  Future<LastResult> getLast() async {
-    final root = asMap(await _api.get('/last')) ?? const {};
+  Future<LastResult> getLast({LastFilter filter = LastFilter.none}) async {
+    final query = filter.query;
+    final root =
+        asMap(await _api.get('/last', query: query.isEmpty ? null : query)) ??
+        const {};
     final me = nick();
-    return LastResult([
-      for (final post in asMapList(root['posts']))
-        ?LastPost.fromJson(post, myNick: me),
-    ], ApiContext.fromRoot(root));
+    return LastResult(
+      [
+        for (final post in asMapList(root['posts']))
+          ?LastPost.fromJson(post, myNick: me),
+      ],
+      ApiContext.fromRoot(root),
+      domains: [
+        for (final d in asMapList(root['ignored_domains']))
+          ?LastDomain.fromJson(d),
+      ],
+    );
   }
 }

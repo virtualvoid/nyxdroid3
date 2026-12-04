@@ -258,5 +258,49 @@
         "type": "String"
       }
     }
+  },
+  "filterTitle": "Filter",
+  "filterClear": "Clear filter",
+  "filterOnlyReminders": "Only reminders",
+  "filterRatingOff": "Any",
+  "filterRatingTitle": "Rating",
+  "filterRatingAtLeast": "Rating at least {n}",
+  "@filterRatingAtLeast": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filterRatingAtMost": "Rating at most {n}",
+  "@filterRatingAtMost": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lastFilterRatedByFriends": "Rated by friends",
+  "lastFilterRatedByMe": "Rated by me",
+  "lastFilterMinRating": "Minimum rating",
+  "lastFilterCategory": "Category",
+  "lastFilterAllCategories": "All categories",
+  "presenceHere": "Here now",
+  "friendsOnline": "Friends online",
+  "bookmarkNewLinks": "New links: {count}",
+  "@bookmarkNewLinks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookmarkNewImages": "New images: {count}",
+  "@bookmarkNewImages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

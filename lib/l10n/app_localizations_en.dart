@@ -670,4 +670,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String historyRemovedSnack(String name) {
     return 'Removed from history: $name';
   }
+
+  @override
+  String get filterTitle => 'Filter';
+
+  @override
+  String get filterClear => 'Clear filter';
+
+  @override
+  String get filterOnlyReminders => 'Only reminders';
+
+  @override
+  String get filterRatingOff => 'Any';
+
+  @override
+  String get filterRatingTitle => 'Rating';
+
+  @override
+  String filterRatingAtLeast(int n) {
+    return 'Rating at least $n';
+  }
+
+  @override
+  String filterRatingAtMost(int n) {
+    return 'Rating at most $n';
+  }
+
+  @override
+  String get lastFilterRatedByFriends => 'Rated by friends';
+
+  @override
+  String get lastFilterRatedByMe => 'Rated by me';
+
+  @override
+  String get lastFilterMinRating => 'Minimum rating';
+
+  @override
+  String get lastFilterCategory => 'Category';
+
+  @override
+  String get lastFilterAllCategories => 'All categories';
+
+  @override
+  String get presenceHere => 'Here now';
+
+  @override
+  String get friendsOnline => 'Friends online';
+
+  @override
+  String bookmarkNewLinks(int count) {
+    return 'New links: $count';
+  }
+
+  @override
+  String bookmarkNewImages(int count) {
+    return 'New images: $count';
+  }
 }

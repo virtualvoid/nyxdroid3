@@ -9,6 +9,7 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import '../../app/app_drawer.dart';
 import '../../app/drawer_edge.dart';
 import '../../app/router.dart';
+import '../../app/widgets/active_friends_bar.dart';
 import '../../app/widgets/common_widgets.dart';
 import '../../app/widgets/empty_refresh_list.dart';
 import '../../app/widgets/mail_badge_action.dart';
@@ -22,12 +23,15 @@ import 'compose_args.dart';
 import 'compose_result.dart';
 import 'content_html.dart';
 import 'discussion_controller.dart';
+import 'discussion_filter_banner.dart';
+import 'discussion_filter_sheet.dart';
 import 'discussion_repository.dart';
 import 'discussion_state.dart';
 import 'discussion_tabs.dart';
 import 'link_actions.dart';
 import 'link_target.dart';
 import 'post_actions.dart';
+import 'presence_bar.dart';
 import 'ratings_dialog.dart';
 import 'positioned_list_scrollbar.dart';
 import 'writeup_tile.dart';
@@ -125,6 +129,20 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
       default:
         _controller.refresh();
     }
+  }
+
+  Future<void> _openFilter() async {
+    final state = ref.read(discussionControllerProvider(_args));
+    final result = await showDiscussionFilterSheet(
+      context,
+      rating: state.filterRating,
+      reminders: state.filterReminders,
+    );
+    if (result == null || !mounted) return;
+    await _controller.filter(
+      rating: result.rating,
+      reminders: result.reminders,
+    );
   }
 
   void _closeSearch() {
@@ -421,6 +439,8 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
               switch (v) {
                 case 'gallery':
                   _openGalleryGrid();
+                case 'filter':
+                  _openFilter();
                 case 'reply_more':
                   _startSelecting();
                 case 'book':
@@ -432,6 +452,11 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
                 key: const Key('menu_gallery'),
                 value: 'gallery',
                 child: Text(l10n.viewAsGallery),
+              ),
+              PopupMenuItem(
+                key: const Key('menu_filter'),
+                value: 'filter',
+                child: Text(l10n.filterTitle),
               ),
               PopupMenuItem(
                 key: const Key('menu_reply_more'),
@@ -482,47 +507,59 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
     final appearance = ref.watch(appearanceProvider);
     final now = DateTime.now();
 
-    return RefreshIndicator(
-      onRefresh: _controller.refresh,
-      child: state.writeups.isEmpty
-          ? EmptyRefreshList(
-              loading: state.loading,
-              error: state.error,
-              onRetry: _refresh,
-            )
-          : PositionedListScrollbar(
-              positions: _positions,
-              controller: _scroll,
-              itemCount: state.writeups.length,
-              child: ScrollConfiguration(
-                behavior: ScrollConfiguration.of(context)
-                    .copyWith(scrollbars: false),
-                child: ScrollablePositionedList.builder(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  itemScrollController: _scroll,
-                  itemPositionsListener: _positions,
-                  itemCount: state.writeups.length,
-                  itemBuilder: (context, i) {
-                    final wu = state.writeups[i];
-                    return WriteupTile(
-                      key: ValueKey(wu.id),
-                      writeup: wu,
-                      appearance: appearance,
-                      now: now,
-                      onVote: (type) => _vote(wu, type),
-                      onPollVote: (key) => _controller.pollVote(wu.id, key),
-                      onLink: (url) => _onLink(url, writeupId: wu.id),
-                      onImage: (url) => _openGallery(wu.id, url),
-                      onTap: _selecting ? null : () => _compose([wu]),
-                      onLongPress: _selecting ? null : () => _onLongPress(wu),
-                      selectionVisible: _selecting,
-                      selected: _selected.containsKey(wu.id),
-                      onSelectedChanged: (on) => _select(wu, on),
-                    );
-                  },
-                ),
-              ),
-            ),
+    return Column(
+      children: [
+        DiscussionFilterBanner(state: state, onClear: _controller.refresh),
+        PresenceBar(presence: state.presence),
+        ActiveFriendsBar(friends: state.context?.activeFriends ?? const []),
+        Expanded(
+          child: RefreshIndicator(
+            onRefresh: _controller.refresh,
+            child: state.writeups.isEmpty
+                ? EmptyRefreshList(
+                    loading: state.loading,
+                    error: state.error,
+                    onRetry: _refresh,
+                  )
+                : PositionedListScrollbar(
+                    positions: _positions,
+                    controller: _scroll,
+                    itemCount: state.writeups.length,
+                    child: ScrollConfiguration(
+                      behavior: ScrollConfiguration.of(context)
+                          .copyWith(scrollbars: false),
+                      child: ScrollablePositionedList.builder(
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        itemScrollController: _scroll,
+                        itemPositionsListener: _positions,
+                        itemCount: state.writeups.length,
+                        itemBuilder: (context, i) {
+                          final wu = state.writeups[i];
+                          return WriteupTile(
+                            key: ValueKey(wu.id),
+                            writeup: wu,
+                            appearance: appearance,
+                            now: now,
+                            onVote: (type) => _vote(wu, type),
+                            onPollVote: (key) =>
+                                _controller.pollVote(wu.id, key),
+                            onLink: (url) => _onLink(url, writeupId: wu.id),
+                            onImage: (url) => _openGallery(wu.id, url),
+                            onTap: _selecting ? null : () => _compose([wu]),
+                            onLongPress: _selecting
+                                ? null
+                                : () => _onLongPress(wu),
+                            selectionVisible: _selecting,
+                            selected: _selected.containsKey(wu.id),
+                            onSelectedChanged: (on) => _select(wu, on),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+          ),
+        ),
+      ],
     );
   }
 

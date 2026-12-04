@@ -1,6 +1,7 @@
 // author: juraj.suchan@gmail.com
 
 import 'api_context.dart';
+import 'presence.dart';
 import 'writeup.dart';
 
 class DiscussionPage {
@@ -12,6 +13,7 @@ class DiscussionPage {
     this.canDelete = false,
     this.writeups = const [],
     this.context,
+    this.presence = const [],
   });
 
   final int id;
@@ -21,4 +23,5 @@ class DiscussionPage {
   final bool canDelete;
   final List<Writeup> writeups;
   final ApiContext? context;
+  final List<Presence> presence;
 }
