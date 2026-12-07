@@ -1369,6 +1369,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New images: {count}'**
   String bookmarkNewImages(int count);
+
+  /// No description provided for @settingsPresence.
+  ///
+  /// In en, this message translates to:
+  /// **'Present in discussions'**
+  String get settingsPresence;
+
+  /// No description provided for @settingsPresenceOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows who is reading the discussion right now.'**
+  String get settingsPresenceOn;
+
+  /// No description provided for @settingsPresenceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden.'**
+  String get settingsPresenceOff;
+
+  /// No description provided for @settingsActiveFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends online'**
+  String get settingsActiveFriends;
+
+  /// No description provided for @settingsActiveFriendsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows which friends are active right now.'**
+  String get settingsActiveFriendsOn;
+
+  /// No description provided for @settingsActiveFriendsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden.'**
+  String get settingsActiveFriendsOff;
 }
 
 class _AppLocalizationsDelegate

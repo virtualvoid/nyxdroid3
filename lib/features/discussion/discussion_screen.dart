@@ -510,7 +510,8 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
     return Column(
       children: [
         DiscussionFilterBanner(state: state, onClear: _controller.refresh),
-        PresenceBar(presence: state.presence),
+        if (ref.watch(appPrefsProvider).showPresence)
+          PresenceBar(presence: state.presence),
         ActiveFriendsBar(friends: state.context?.activeFriends ?? const []),
         Expanded(
           child: RefreshIndicator(

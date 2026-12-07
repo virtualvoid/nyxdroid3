@@ -302,5 +302,11 @@
         "type": "int"
       }
     }
-  }
+  },
+  "settingsPresence": "Present in discussions",
+  "settingsPresenceOn": "Shows who is reading the discussion right now.",
+  "settingsPresenceOff": "Hidden.",
+  "settingsActiveFriends": "Friends online",
+  "settingsActiveFriendsOn": "Shows which friends are active right now.",
+  "settingsActiveFriendsOff": "Hidden."
 }

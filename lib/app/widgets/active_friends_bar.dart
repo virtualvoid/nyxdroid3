@@ -1,18 +1,23 @@
 // author: juraj.suchan@gmail.com
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/user_activity.dart';
+import '../../core/providers.dart';
 import '../../features/discussion/link_actions.dart';
 import '../../l10n/app_localizations.dart';
 
-class ActiveFriendsBar extends StatelessWidget {
+class ActiveFriendsBar extends ConsumerWidget {
   const ActiveFriendsBar({super.key, required this.friends});
 
   final List<UserActivity> friends;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(appPrefsProvider.select((p) => p.showActiveFriends))) {
+      return const SizedBox.shrink();
+    }
     final named = [
       for (final f in friends)
         if ((f.username ?? '').isNotEmpty) f,

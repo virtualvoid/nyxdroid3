@@ -726,4 +726,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String bookmarkNewImages(int count) {
     return 'New images: $count';
   }
+
+  @override
+  String get settingsPresence => 'Present in discussions';
+
+  @override
+  String get settingsPresenceOn =>
+      'Shows who is reading the discussion right now.';
+
+  @override
+  String get settingsPresenceOff => 'Hidden.';
+
+  @override
+  String get settingsActiveFriends => 'Friends online';
+
+  @override
+  String get settingsActiveFriendsOn =>
+      'Shows which friends are active right now.';
+
+  @override
+  String get settingsActiveFriendsOff => 'Hidden.';
 }

@@ -724,4 +724,23 @@ class AppLocalizationsCs extends AppLocalizations {
   String bookmarkNewImages(int count) {
     return 'Nové obrázky: $count';
   }
+
+  @override
+  String get settingsPresence => 'Přítomní v diskuzi';
+
+  @override
+  String get settingsPresenceOn => 'Zobrazuje se, kdo právě čte diskuzi.';
+
+  @override
+  String get settingsPresenceOff => 'Skryto.';
+
+  @override
+  String get settingsActiveFriends => 'Přátelé online';
+
+  @override
+  String get settingsActiveFriendsOn =>
+      'Zobrazuje se, kdo z přátel je právě aktivní.';
+
+  @override
+  String get settingsActiveFriendsOff => 'Skryto.';
 }

@@ -302,5 +302,11 @@
         "type": "int"
       }
     }
-  }
+  },
+  "settingsPresence": "Přítomní v diskuzi",
+  "settingsPresenceOn": "Zobrazuje se, kdo právě čte diskuzi.",
+  "settingsPresenceOff": "Skryto.",
+  "settingsActiveFriends": "Přátelé online",
+  "settingsActiveFriendsOn": "Zobrazuje se, kdo z přátel je právě aktivní.",
+  "settingsActiveFriendsOff": "Skryto."
 }

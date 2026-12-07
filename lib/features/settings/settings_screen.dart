@@ -167,6 +167,25 @@ class SettingsScreen extends ConsumerWidget {
                 onChanged: (v) => notifier.setString(AppPrefs.kDensity, v),
               ),
               SwitchSetting(
+                key: const Key('setting_presence'),
+                icon: Icons.visibility_outlined,
+                title: l10n.settingsPresence,
+                summaryOn: l10n.settingsPresenceOn,
+                summaryOff: l10n.settingsPresenceOff,
+                value: prefs.showPresence,
+                onChanged: (v) => notifier.setBool(AppPrefs.kShowPresence, v),
+              ),
+              SwitchSetting(
+                key: const Key('setting_active_friends'),
+                icon: Icons.people_outline,
+                title: l10n.settingsActiveFriends,
+                summaryOn: l10n.settingsActiveFriendsOn,
+                summaryOff: l10n.settingsActiveFriendsOff,
+                value: prefs.showActiveFriends,
+                onChanged: (v) =>
+                    notifier.setBool(AppPrefs.kShowActiveFriends, v),
+              ),
+              SwitchSetting(
                 key: const Key('setting_voting_thumbs'),
                 icon: Icons.thumbs_up_down_outlined,
                 title: l10n.settingsDisplayRating,

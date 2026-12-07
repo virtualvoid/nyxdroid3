@@ -27,9 +27,15 @@ class AppPrefs {
   static const kDensity = 'layout_density';
   static const kHistoryTimes = 'history_times';
   static const kNotificationBulb = 'notification_bulb';
+  static const kShowPresence = 'show_presence';
+  static const kShowActiveFriends = 'show_active_friends';
   static const kUpdateCheck = 'update_check';
   static const kUpdateLastCheck = 'update_last_check';
   static const kUpdateSkipped = 'update_skipped_version';
+
+  bool get showPresence => _prefs.getBool(kShowPresence) ?? true;
+
+  bool get showActiveFriends => _prefs.getBool(kShowActiveFriends) ?? true;
 
   bool get notificationBulb => _prefs.getBool(kNotificationBulb) ?? true;
 
